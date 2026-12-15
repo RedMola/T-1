@@ -19,6 +19,7 @@
 #include "nrf24.h"
 #include "leds.h"
 #include "pn532.h"
+#include "pwnagotchi.h"
 #include "settings.h"
 #include "ui.h"
 #include "wifiscan.h"
@@ -63,7 +64,8 @@ enum App : uint8_t {
   A_NFC_WRITE,
   A_TONE,
   A_MIC,
-  A_INFO
+  A_INFO,
+  A_PWN
 };
 
 enum Path : uint8_t { P_ROOT, P_SUBGHZ, P_IR, P_NFC, P_NRF, P_LED, P_SETTINGS };
@@ -74,7 +76,7 @@ uint8_t sel = 0;
 uint8_t scroll = 0;
 
 const char* const ROOT_ITEMS[] = {"Sub-GHz", "2.4 GHz", "NFC", "IR", "WiFi", "BLE", "Files",
-                                  "LED", "Settings", "Info", "Power off"};
+                                  "LED", "Settings", "Info", "Pwnagotchi", "Power off"};
 const char* const SUBGHZ_ITEMS[] = {"Spectrum", "Analyzer", "Listen (raw)", "Record / Replay",
                                     "Band", "SD .sub files", "Save record", "Back"};
 const char* const IR_ITEMS[] = {"Send preset", "Send learned", "Learn", "Learn raw",
@@ -221,7 +223,7 @@ void setMenuForPath() {
   switch (path) {
     case P_ROOT:
       menuItems = ROOT_ITEMS;
-      menuCount = 11;
+      menuCount = 12;
       break;
     case P_SUBGHZ:
       menuItems = SUBGHZ_ITEMS;
@@ -1782,6 +1784,14 @@ void goToSleep() {
 
 // ---------------------------------------------------------------- Menu
 
+void enterPwnagotchi() {
+  app = A_PWN;
+  pwnagotchi::enter();
+  ui::statusBar("PWNAGOTCHI", batteryText());
+  pwnagotchi::draw();
+  ui::footer("turn: attack   press: toggle   hold: back");
+}
+
 void menuSelect() {
   if (path == P_ROOT) {
     switch (sel) {
@@ -1828,6 +1838,9 @@ void menuSelect() {
         enterInfo();
         break;
       case 10:
+        enterPwnagotchi();
+        break;
+      case 11:
         powerOff();
         break;
       default:
@@ -2038,6 +2051,7 @@ void setup() {
   leds::begin();
   pn532::begin();
   flipper::begin();
+  pwnagotchi::begin();
 
   bandIdx = settings::data.bandIdx;
   centerMHz = (BAND_LO[bandIdx] + BAND_HI[bandIdx]) / 2.0f;
@@ -2382,6 +2396,23 @@ void loop() {
         drawInfo();
       }
       if (ev != input::NONE) backToRoot();
+      break;
+
+    case A_PWN:
+      pwnagotchi::loop();
+      if (steps != 0) {
+        if (steps > 0) pwnagotchi::nextAttack();
+        else pwnagotchi::prevAttack();
+      }
+      if (ev == input::ENC_KEY_SHORT) {
+        pwnagotchi::toggleAttack();
+        pwnagotchi::draw();
+      } else if (ev == input::ENC_KEY_LONG || ev == input::USER_KEY_SHORT) {
+        pwnagotchi::exit();
+        backToRoot();
+      } else {
+        pwnagotchi::draw();
+      }
       break;
   }
 

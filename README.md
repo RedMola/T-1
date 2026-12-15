@@ -32,6 +32,7 @@ ESP32-S3, CC1101, ST7789, 엔코더, PN532, IR, WS2812를 사용합니다.
 | IR → Save learned .ir | 배운 코드를 Flipper `.ir` 파일로 저장합니다. parsed와 raw를 모두 저장합니다. `/ext/infrared/learned_NNN.ir`를 씁니다. |
 | IR → SD .ir files | SD 카드의 Flipper `.ir` 파일을 열고 신호를 골라 송신합니다. `/ext/infrared/assets`도 찾습니다. |
 | WiFi | 주변 AP 목록입니다. 엔코더로 고르고 누르면 상세 화면(채널, 인증, MAC, 채널별 AP 수 그래프)을 보여 줍니다. 길게 누르면 다시 스캔합니다. |
+| Pwnagotchi | WiFi 모니터 모드로 주변 AP를 수집하고 WPA/WPA2 4-way 핸드셰이크(EAPOL)를 잡아 SD 카드에 PCAP으로 저장합니다. 채널 호핑(1-13)과 디오프 공격을 켜고 끌 수 있습니다. |
 | BLE | 3초간 BLE 기기를 찾아 이름, 주소, RSSI를 보여 줍니다. 누르면 다시 스캔합니다. |
 | Files | SD 카드 파일 탐색기입니다. 폴더 이동과 파일 삭제가 됩니다. |
 | LED | 8개 WS2812: 끔 / 배터리 표시 / 무지개 / 흰색 |
