@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>T-Embed CC1101 Plus — Full Preview</title>
+<style>
+  :root {
+    --bg: #080808;
+    --panel: #181c18;
+    --text: #ffffff;
+    --dim: #848284;
+    --accent: #00deff;
+    --ok: #37e060;
+    --warn: #fd9c20;
+    --hot: #f82020;
+    --page: #0b0f14;
+    --card: #111820;
+    --line: #1e2a36;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #12303c 0%, transparent 60%),
+      radial-gradient(900px 500px at 95% 10%, #1d1430 0%, transparent 55%),
+      var(--page);
+    color: #e8f1f8;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    padding: 44px 48px 56px;
+  }
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 36px;
+    letter-spacing: -0.5px;
+  }
+  .subtitle { color: #8aa3b8; font-size: 15px; }
+  .pill {
+    border: 1px solid #244252;
+    background: #0e1a22;
+    color: var(--accent);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 26px;
+    margin-bottom: 34px;
+  }
+  .device-card, .features {
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, #121a22, #0d1319);
+    border-radius: 18px;
+    padding: 22px;
+  }
+  .device {
+    position: relative;
+    width: 372px;
+    height: 222px;
+    margin: 4px auto 12px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #2b3138, #12161a 60%, #0a0d10);
+    box-shadow: 0 18px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14);
+    border: 1px solid #303943;
+  }
+  .device .screen-wrap {
+    position: absolute;
+    left: 22px;
+    top: 30px;
+    width: 256px;
+    height: 150px;
+    border-radius: 8px;
+    background: #000;
+    padding: 7px;
+    box-shadow: inset 0 0 0 1px #3c4650, 0 6px 18px rgba(0,0,0,.6);
+  }
+  .device .screen-wrap .screen {
+    width: 242px;
+    height: 136px;
+    transform-origin: top left;
+    transform: scale(.75625);
+  }
+  .device .wheel {
+    position: absolute;
+    right: 18px;
+    top: 66px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #8b949c, #3a4047 48%, #14181c 76%);
+    box-shadow: 0 6px 16px rgba(0,0,0,.6), inset 0 0 0 2px #22282e;
+  }
+  .device .wheel::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    width: 4px;
+    height: 16px;
+    border-radius: 3px;
+    background: var(--accent);
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px var(--accent);
+  }
+  .device .brand {
+    position: absolute;
+    left: 26px;
+    bottom: 10px;
+    font-size: 9px;
+    letter-spacing: 1.6px;
+    color: #6d7a86;
+  }
+  .device .led {
+    position: absolute;
+    right: 28px;
+    bottom: 14px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #17352a;
+    box-shadow: 0 0 10px #0c5c3b;
+  }
+  .device-caption { text-align: center; color: #7f95a8; font-size: 12px; }
+  .features h2 { margin: 3px 0 12px; font-size: 17px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid #223544;
+    background: #0e1821;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: #cfe0ee;
+  }
+  .chip b { color: var(--accent); font-weight: 600; }
+  .note { margin-top: 14px; color: #7f95a8; font-size: 12px; line-height: 1.5; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .card .label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #93a9bb;
+    letter-spacing: .3px;
+  }
+  .card .label span { color: #5f7486; font-size: 11px; }
+  .screen {
+    width: 320px;
+    height: 170px;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    color: var(--text);
+  }
+  .zoom { overflow: hidden; border-radius: 8px; border: 1px solid #26323d; background: #000; }
+  .zoom .screen { zoom: 1.45; }
+
+  /* ---- Firmware UI primitives ---- */
+  .status {
+    position: absolute; left: 0; top: 0; width: 320px; height: 22px;
+    background: var(--panel);
+    border-bottom: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6px;
+    font-size: 11px; line-height: 1;
+    letter-spacing: .2px;
+  }
+  .status .right { color: var(--dim); }
+  .foot {
+    position: absolute; left: 6px; bottom: 5px;
+    color: var(--dim); font-size: 8px; letter-spacing: .2px;
+  }
+  .list-sub {
+    position: absolute; left: 8px; top: 34px;
+    color: var(--dim); font-size: 8px;
+  }
+  .rows { position: absolute; left: 0; top: 43px; width: 320px; }
+  .row {
+    height: 24px; margin: 0 0 0 0;
+    display: flex; align-items: center;
+    padding-left: 14px;
+    font-size: 13px;
+  }
+  .row.sel {
+    margin-left: 4px; margin-right: 10px;
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--bg);
+    height: 21px;
+    margin-bottom: 3px;
+    font-weight: 700;
+  }
+  .row:not(.sel) + .row.sel { margin-top: 0; }
+  .scroll-hint { position: absolute; right: 4px; top: 50px; color: var(--dim); font-size: 12px; }
+
+  .bigcap { position: absolute; left: 0; right: 0; top: 39px; text-align: center; color: var(--dim); font-size: 12px; }
+  .bigval { position: absolute; left: 0; right: 0; top: 63px; text-align: center; color: var(--text); font-size: 22px; font-weight: 700; letter-spacing: .5px; }
+  .bigsub { position: absolute; left: 0; right: 0; top: 108px; text-align: center; color: var(--dim); font-size: 10px; }
+
+  .lines { position: absolute; left: 6px; top: 30px; right: 6px; }
+  .lines div { font-size: 9px; line-height: 1.5; white-space: nowrap; }
+  .lines.info { left: 8px; top: 28px; }
+  .lines.info div { font-size: 12px; line-height: 1.56; }
+
+  .freq-title { position: absolute; left: 6px; top: 28px; font-size: 20px; font-weight: 700; }
+  .freq-right { position: absolute; right: 6px; top: 27px; text-align: right; color: var(--dim); font-size: 8px; line-height: 1.7; }
+  .plot-top-line { position: absolute; left: 0; top: 48px; width: 320px; height: 1px; background: var(--panel); }
+
+  .spectrum-bars {
+    position: absolute; left: 3px; top: 50px; width: 314px; height: 87px;
+  }
+  .spectrum-bars .bar {
+    position: absolute; bottom: 4px; width: 6px;
+  }
+  .axis { position: absolute; top: 140px; font-size: 8px; color: var(--dim); }
+  .axis.l { left: 3px; } .axis.c { left: 140px; } .axis.r { right: 3px; }
+
+  .rssi-track { position: absolute; left: 6px; top: 58px; width: 150px; height: 12px; background: var(--panel); }
+  .rssi-fill { height: 12px; background: var(--ok); }
+  .rssi-text { position: absolute; left: 164px; top: 56px; font-size: 11px; }
+  .divider { position: absolute; left: 0; top: 52px; width: 320px; height: 1px; background: var(--panel); }
+  .pkt-meta { position: absolute; left: 6px; top: 80px; color: var(--dim); font-size: 8px; }
+  .pkt-hex { position: absolute; left: 6px; top: 92px; color: var(--accent); font-size: 8.5px; line-height: 1.55; }
+
+  .wave-wrap { position: absolute; left: 0; top: 56px; width: 320px; height: 79px; background: var(--panel); }
+  .wave-mid { position: absolute; left: 0; top: 39px; width: 320px; height: 1px; background: var(--dim); opacity: .5; }
+  .wave-seg { position: absolute; height: 1.5px; background: var(--accent); border-radius: 1px; }
+
+  .ch-bars { position: absolute; left: 0; top: 102px; width: 320px; height: 48px; }
+  .ch-bar { position: absolute; bottom: 12px; width: 10px; background: var(--panel); }
+  .ch-bar i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); display: block; }
+  .ch-bar.hi i { background: var(--text); }
+  .ch-bar em { position: absolute; left: 0; right: 0; bottom: -11px; text-align: center; font-style: normal; font-size: 7px; color: var(--dim); }
+
+  .progress-track { position: absolute; left: 10px; top: 64px; width: 300px; height: 16px; background: var(--panel); }
+  .progress-fill { height: 16px; background: var(--accent); }
+  .progress-label { position: absolute; left: 0; right: 0; top: 98px; text-align: center; font-size: 11px; }
+
+  .empty-note { position: absolute; left: 0; right: 0; top: 84px; text-align: center; color: var(--dim); font-size: 10px; }
+  .footer-note { margin-top: 24px; color: #6f8799; font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>T-Embed CC1101 Plus <span style="color:var(--accent)">멀티툴 펌웨어</span></h1>
+    <div class="subtitle">전체 화면 프리뷰 · 320×170 ST7789 · 펌웨어 v1.1.0</div>
+  </div>
+  <div class="pill">UI MOCKUP · NOT A DEVICE PHOTO</div>
+</header>
+
+<div class="hero">
+  <div class="device-card">
+    <div class="device">
+      <div class="screen-wrap">
+        <div class="screen" id="hero-screen"></div>
+      </div>
+      <div class="wheel"></div>
+      <div class="brand">T-EMBED CC1101 PLUS</div>
+      <div class="led"></div>
+    </div>
+    <div class="device-caption">메인 메뉴 화면 (실제 320×170 레이아웃 기준 목업)</div>
+  </div>
+  <div class="features">
+    <h2>들어 있는 기능</h2>
+    <div class="chips">
+      <div class="chip"><b>Sub-GHz</b> Spectrum · Analyzer · Listen · Record/Replay</div>
+      <div class="chip"><b>Sub-GHz</b> SD .sub 송신 · RAW 저장</div>
+      <div class="chip"><b>2.4 GHz</b> nRF24 스캐너 · 스니퍼 · 송신 시험</div>
+      <div class="chip"><b>NFC</b> 카드 읽기 · NTAG 페이지 · 텍스트 쓰기</div>
+      <div class="chip"><b>NFC</b> .nfc 저장/열기 · UID 에뮬레이션</div>
+      <div class="chip"><b>IR</b> NEC/Samsung 송신 · 학습(raw 포함)</div>
+      <div class="chip"><b>IR</b> Flipper .ir 파일 · universal assets</div>
+      <div class="chip"><b>WiFi</b> AP 목록 · 상세 · 채널 그래프</div>
+      <div class="chip"><b>BLE</b> 기기 스캔</div>
+      <div class="chip"><b>Files</b> SD 탐색기</div>
+      <div class="chip"><b>LED</b> 8개 WS2812 모드</div>
+      <div class="chip"><b>Settings</b> 밝기 · 소리 · 자동 꺼짐 · 스피커/마이크</div>
+      <div class="chip"><b>Info</b> 배터리 · 충전 · PN532 · CC1101</div>
+    </div>
+    <div class="note">Flipper Zero의 .sub / .ir / .nfc 파일과 폴더 구조(/ext/subghz, /ext/infrared, /ext/nfc)를 지원합니다. Flipper .fap 앱 실행과 공격 기능은 지원하지 않습니다.</div>
+  </div>
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="footer-note">이 이미지는 실제 기기 사진이 아니라 펌웨어 UI를 재현한 프리뷰 목업입니다.</div>
+
+<script>
+const HEX = "0123456789ABCDEF";
+function fmt2(n){ return n.toString(16).toUpperCase().padStart(2,"0"); }
+
+function status(title, right="85%"){
+  return `<div class="status"><span>${title}</span><span class="right">${right}</span></div>`;
+}
+function foot(text){ return `<div class="foot">${text}</div>`; }
+function listScreen(title, subtitle, items, selIndex, footText){
+  const start = Math.max(0, Math.min(selIndex - 1, items.length - 5));
+  const rows = items.slice(start, start + 5).map((it, i) => {
+    const idx = start + i;
+    return `<div class="row ${idx === selIndex ? "sel" : ""}">${it}</div>`;
+  }).join("");
+  const hint = (start + 5 < items.length) ? `<div class="scroll-hint">v</div>` : (start > 0 ? `<div class="scroll-hint" style="top:36px">^</div>` : "");
+  return `${status(title)}<div class="list-sub">${subtitle}</div><div class="rows">${rows}</div>${hint}${foot(footText)}`;
+}
+function bigScreen(title, cap, value, sub, footText){
+  return `${status(title)}<div class="bigcap">${cap}</div><div class="bigval">${value}</div><div class="bigsub">${sub}</div>${foot(footText)}`;
+}
+function linesScreen(title, lines, footText, cls=""){
+  return `${status(title)}<div class="lines ${cls}">${lines.map(l=>`<div>${l}</div>`).join("")}</div>${foot(footText)}`;
+}
+
+const rootItems = ["Sub-GHz","2.4 GHz","NFC","IR","WiFi","BLE","Files","LED","Settings","Info","Power off"];
+
+// Hero screen = main menu
+document.getElementById("hero-screen").innerHTML =
+  listScreen("T-Embed CC1101 Plus", "band 387-464 MHz", rootItems, 0, "turn: move   press: open");
+
+// Spectrum bars
+function spectrum(){
+  const vals = [8,10,7,9,12,14,10,8,9,15,22,18,12,10,9,11,44,58,36,24,16,12,10,9,11,14,12,10,8,9,10,8,7,9,11,9,8,10,12,9,8,7,8,7,6];
+  const cols = ["#2124e0","#00deff","#37e060","#fd9c20","#f82020"];
+  let html = `<div class="spectrum-bars">`;
+  vals.forEach((v,i)=>{
+    const c = v>48?"#f82020":v>36?"#fd9c20":v>22?"#37e060":v>12?"#00deff":"#17324a";
+    const h = 6 + v*1.25;
+    html += `<div class="bar" style="left:${i*7}px;height:${h}px;background:${c}"></div>`;
+    html += `<div class="bar" style="left:${i*7}px;bottom:${4+h+3}px;height:2px;background:#fff;width:6px"></div>`;
+  });
+  html += `</div>`;
+  return status("SPECTRUM") +
+    `<div class="freq-title">433.92 MHz</div><div class="freq-right">30 MHz span<br>387-464 MHz</div>` +
+    `<div class="plot-top-line"></div>` + html +
+    `<div class="axis l">418.9</div><div class="axis c">433.9</div><div class="axis r">448.9</div>` +
+    foot("peak 433.5 MHz  -52 dBm");
+}
+
+// Listen
+function listen(){
+  return status("LISTEN") +
+    `<div class="freq-title">433.92 MHz</div><div class="freq-right" style="top:36px">raw packet view</div>` +
+    `<div class="divider" style="top:50px"></div>` +
+    `<div class="rssi-track"><div class="rssi-fill" style="width:112px"></div></div>` +
+    `<div class="rssi-text">-58 dBm</div>` +
+    `<div class="pkt-meta">pkts 42   rssi -58   lqi 24</div>` +
+    `<div class="pkt-hex">AA 55 01 10 2F 8C 44 19 02 6B 90 1C<br>E3 4A 77 0D 55 A0 12 9F 3C 81 6E 7B ..</div>` +
+    foot("turn: fine tune   press: menu");
+}
+
+// Record waveform
+function record(){
+  const segs = [1.4,6.2,7.4,6.1,4.2,5.8,8.8,5.9,4.3,5.6];
+  let x=4, high=true, html=`<div class="wave-wrap"><div class="wave-mid"></div>`;
+  for(let r=0;r<16;r++){
+    for(const d of segs){
+      const w = d * 2.15;
+      const yy = high ? 14 : 62;
+      html += `<div class="wave-seg" style="left:${x.toFixed(1)}px;top:${yy}px;width:${w.toFixed(1)}px"></div>`;
+      x += w; high=!high;
+      if(x > 318) break;
+    }
+    if(x > 318) break;
+  }
+  html += `</div>`;
+  return status("RECORD / REPLAY") +
+    `<div class="lines" style="top:29px"><div style="font-size:12px;color:#fff">OOK capture · 68 edges · 542 ms</div></div>` +
+    html +
+    foot("68 edges  542 ms");
+}
+
+// WiFi detail
+function wifi(){
+  const counts=[2,1,4,1,0,7,3,0,1,2,0,1,2];
+  let bars=`<div class="ch-bars">`;
+  counts.forEach((c,i)=>{
+    const h = c ? Math.max(4, c*4.2) : 0;
+    bars += `<div class="ch-bar ${i===5?'hi':''}" style="left:${(320-13*14)/2 + i*14}px;height:32px"><i style="height:${h}px"></i><em>${i+1}</em></div>`;
+  });
+  bars += `</div>`;
+  return status("WIFI DETAIL") +
+    `<div class="lines" style="top:29px;font-size:9px;line-height:1.55">` +
+    `<div>Home_5G</div><div>RSSI -47 dBm  ch 6</div><div>auth 3</div><div>MAC  3C:84:6A:1B:2C:3D</div><div>channels 1-13 (AP count)</div></div>` +
+    bars + foot("press: back");
+}
+
+// NTAG save progress
+function ntagSave(){
+  return status("SAVE NFC") +
+    `<div class="progress-track"><div class="progress-fill" style="width:240px"></div></div>` +
+    `<div class="progress-label">writing file</div>` +
+    foot("saved /ext/nfc/card_001.nfc");
+}
+
+// Files
+function files(){
+  return listScreen("FILES", "/ext/infrared", ["assets/","learned_001.ir","living_room.ir","tv.ir","rec_001.sub"], 2, "press: open   user: up");
+}
+
+// BLE
+function ble(){
+  return linesScreen("BLE", [
+    "Mi Band 7         -54",
+    "Galaxy Buds2      -61",
+    "Smart Watch       -68",
+    "TV LG 55          -73",
+    "ESP32 Sensor      -79"
+  ], "turn: scroll   press: scan");
+}
+
+// Settings
+function settings(){
+  const items=["Backlight","Band","Sound","Auto off","Speaker test","Mic level","Back"];
+  return listScreen("T-Embed CC1101 Plus", "band 387-464 MHz", items, 1, "turn: move   press: open");
+}
+
+// Info
+function info(){
+  return linesScreen("INFO", [
+    "T-Embed CC1101 Plus",
+    "FW 1.1.0   CC1101 0x14",
+    "PN532 0x01020607",
+    "SD 15240 MB",
+    "Band 387-464 MHz",
+    "Batt 4.12 V  85%",
+    "Chg not charging"
+  ], "press: menu", "info");
+}
+
+const cards = [
+  ["Main menu", "320×170", listScreen("T-Embed CC1101 Plus", "band 387-464 MHz", rootItems, 0, "turn: move   press: open")],
+  ["Sub-GHz Spectrum", "45 bars + peak hold", spectrum()],
+  ["Sub-GHz Listen", "RSSI / LQI / HEX", listen()],
+  ["Record / Replay", "OOK waveform", record()],
+  ["NFC Read", "UID / SAK / type", bigScreen("NFC CARD", "NFC CARD", "04 5A 1B 2C", "MIFARE Classic 1K  SAK 08", "press: menu   user: emulate")],
+  ["NFC Save NTAG", "Flipper .nfc v4 dump", ntagSave()],
+  ["IR Learn raw", "any remote", linesScreen("IR LEARN RAW", ["RAW 68 timings"], "learned raw   press: menu")],
+  ["WiFi Detail", "channel graph", wifi()],
+  ["Files", "/ext/infrared", files()],
+  ["BLE Scan", "name / address / RSSI", ble()],
+  ["Settings", "sound / auto off / audio", settings()],
+  ["Info", "device status", info()]
+];
+
+const grid = document.getElementById("grid");
+for (const [label, tag, html] of cards){
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `<div class="label">${label}<span>${tag}</span></div><div class="zoom"><div class="screen">${html}</div></div>`;
+  grid.appendChild(card);
+}
+
+// Some list screens on the grid use rows that overflow after zoom; scale is applied by CSS.
+</script>
+</body>
+</html>
